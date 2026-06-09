@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}My Bookings - Matatu Tracker{% endblock %}
+
+{% block content %}
+<h1 class="page-title">My Bookings</h1>
+
+{% if bookings %}
+<div class="bookings-list">
+    {% for booking in bookings|dictsortreversed:"id" %}
+    <div class="booking-card">
+        <div class="booking-header">
+            <h3>Booking #{{ booking.id }}</h3>
+            <span class="booking-status {{ booking.status|lower }}">{{ booking.status }}</span>
+        </div>
+        <div class="booking-info">
+            <div class="info-row">
+                <strong>Matatu:</strong> {{ booking.matatu.name }}
+            </div>
+            <div class="info-row">
+                <strong>Route:</strong> {{ booking.matatu.route }}
+            </div>
+            <div class="info-row">
+                <strong>Passenger:</strong> {{ booking.passenger_name }}
+            </div>
+            <div class="info-row">
+                <strong>Seats:</strong> {{ booking.seats }}
+            </div>
+            <div class="info-row">
+                <strong>Pick-up:</strong> {{ booking.pickup_point }}
+            </div>
+            <div class="info-row">
+                <strong>Total Fare:</strong> KES {{ booking.total_fare }}
+            </div>
+        </div>
+        <div class="booking-footer">
+            <a href="{% url 'matatu_detail' booking.matatu.id %}" class="btn-details">View Matatu</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="empty-state">
+    <h3>No Bookings Yet</h3>
+    <p>You haven't made any bookings. Start by tracking a matatu and booking your seat!</p>
+    <a href="{% url 'matatu_list' %}" class="btn-primary">View Matatus</a>
+</div>
+{% endif %}
+{% endblock %}

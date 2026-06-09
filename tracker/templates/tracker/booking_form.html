@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+{% block title %}Book {{ matatu.name }} - Matatu Tracker{% endblock %}
+
+{% block content %}
+<div class="booking-container">
+    <div class="booking-header">
+        <h1>Book Your Seat</h1>
+        <p>{{ matatu.name }} - {{ matatu.route }}</p>
+    </div>
+
+    <div class="booking-details">
+        <div class="booking-info">
+            <h3>Matatu Information</h3>
+            <div class="info-row">
+                <strong>SACCO:</strong> {{ matatu.sacco }}
+            </div>
+            <div class="info-row">
+                <strong>Fare per seat:</strong> {{ matatu.fare }}
+            </div>
+            <div class="info-row">
+                <strong>Route:</strong> {{ matatu.route }}
+            </div>
+            <div class="info-row">
+                <strong>Available Stops:</strong>
+                <ul class="stop-list">
+                    {% for stop in matatu.stops %}
+                    <li>{{ stop }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+
+        <div class="booking-form">
+            <h3>Passenger Details</h3>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="passenger_name">Full Name:</label>
+                    <input type="text" id="passenger_name" name="passenger_name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="seats">Number of Seats:</label>
+                    <select id="seats" name="seats" required>
+                        <option value="1">1 seat</option>
+                        <option value="2">2 seats</option>
+                        <option value="3">3 seats</option>
+                        <option value="4">4 seats</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="pickup_point">Pick-up Point:</label>
+                    <select id="pickup_point" name="pickup_point" required>
+                        {% for stop in matatu.stops %}
+                        <option value="{{ stop }}">{{ stop }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Confirm Booking</button>
+                    <a href="{% url 'matatu_detail' matatu.id %}" class="btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Booking Confirmed - Matatu Tracker{% endblock %}
+
+{% block content %}
+<div class="confirmation-container">
+    <div class="confirmation-header">
+        <h1>Booking Confirmed</h1>
+        <div class="confirmation-badge">Booking ID: #{{ booking.id }}</div>
+    </div>
+
+    <div class="confirmation-message">
+        <p>{{ message }}</p>
+        <p>Thank you for choosing {{ booking.matatu.name }}!</p>
+    </div>
+
+    <div class="confirmation-details">
+        <h3>Booking Details</h3>
+        <div class="info-row">
+            <strong>Passenger Name:</strong> {{ booking.passenger_name }}
+        </div>
+        <div class="info-row">
+            <strong>Matatu:</strong> {{ booking.matatu.name }}
+        </div>
+        <div class="info-row">
+            <strong>Route:</strong> {{ booking.matatu.route }}
+        </div>
+        <div class="info-row">
+            <strong>Number of Seats:</strong> {{ booking.seats }}
+        </div>
+        <div class="info-row">
+            <strong>Pick-up Point:</strong> {{ booking.pickup_point }}
+        </div>
+        <div class="info-row">
+            <strong>Total Fare:</strong> KES {{ booking.total_fare }}
+        </div>
+        <div class="info-row">
+            <strong>Status:</strong> <span class="status-confirmed">{{ booking.status }}</span>
+        </div>
+    </div>
+
+    <div class="confirmation-actions">
+        <a href="{% url 'my_bookings' %}" class="btn-primary">View All Bookings</a>
+        <a href="{% url 'matatu_list' %}" class="btn-secondary">Book Another Ride</a>
+    </div>
+</div>
+{% endblock %}

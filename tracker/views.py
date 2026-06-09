@@ -1,4 +1,5 @@
 from django.shortcuts import render, get_object_or_404
+from django.http import HttpResponse
 
 # Sample data - static matatu information
 MATATU_DATA = {
@@ -79,6 +80,10 @@ MATATU_DATA = {
     }
 }
 
+# Simple booking storage (in real app, this would be a database)
+BOOKINGS = []
+booking_counter = 1
+
 def home(request):
     context = {
         'total_matatus': len(MATATU_DATA),
@@ -94,3 +99,40 @@ def matatu_list(request):
 def matatu_detail(request, matatu_id):
     matatu = get_object_or_404(MATATU_DATA, id=matatu_id)
     return render(request, 'tracker/matatu_detail.html', {'matatu': matatu})
+
+def book_matatu(request, matatu_id):
+    global booking_counter
+    matatu = get_object_or_404(MATATU_DATA, id=matatu_id)
+    
+    if request.method == 'POST':
+        # Get booking details from the form
+        passenger_name = request.POST.get('passenger_name', '')
+        seats = int(request.POST.get('seats', 1))
+        pickup_point = request.POST.get('pickup_point', '')
+        
+        # Create booking
+        booking = {
+            'id': booking_counter,
+            'matatu': matatu,
+            'passenger_name': passenger_name,
+            'seats': seats,
+            'pickup_point': pickup_point,
+            'total_fare': seats * int(matatu['fare'].split()[1]),  # Extract number from "KES 100"
+            'status': 'Confirmed'
+        }
+        BOOKINGS.append(booking)
+        booking_counter += 1
+        
+        # Show success message
+        context = {
+            'matatu': matatu,
+            'booking': booking,
+            'message': 'Booking confirmed successfully!'
+        }
+        return render(request, 'tracker/booking_confirmation.html', context)
+    
+    # GET request - show booking form
+    return render(request, 'tracker/booking_form.html', {'matatu': matatu})
+
+def my_bookings(request):
+    return render(request, 'tracker/my_bookings.html', {'bookings': BOOKINGS})
