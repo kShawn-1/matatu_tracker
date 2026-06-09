@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}All Matatus - Matatu Tracker{% endblock %}
+
+{% block content %}
+<h1 class="page-title">Active Matatus on the Road</h1>
+
+<div class="matatu-grid">
+    {% for matatu in matatus %}
+    <div class="matatu-card">
+        <div class="matatu-header">
+            <h2>{{ matatu.name }}</h2>
+            <span class="status-badge {{ matatu.status|lower }}">{{ matatu.status }}</span>
+        </div>
+        <div class="matatu-info">
+            <p><strong>SACCO:</strong> {{ matatu.sacco }}</p>
+            <p><strong>Route:</strong> {{ matatu.route }}</p>
+            <p><strong>Current Location:</strong> {{ matatu.current_location }}</p>
+            <p><strong>ETA:</strong> {{ matatu.estimated_time }}</p>
+        </div>
+        <div class="matatu-footer">
+            <a href="{% url 'matatu_detail' matatu.id %}" class="btn-details">View Details</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

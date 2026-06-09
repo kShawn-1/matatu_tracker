@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Matatu Tracker{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <h1>Welcome to Matatu Tracker</h1>
+    <p>Track your favorite matatu routes in real-time</p>
+</div>
+
+<div class="stats-container">
+    <div class="stat-card">
+        <h3>Active Matatus</h3>
+        <p class="stat-number">{{ active_matatus }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Total Matatus</h3>
+        <p class="stat-number">{{ total_matatus }}</p>
+    </div>
+    <div class="stat-card">
+        <h3>Active SACCOS</h3>
+        <p class="stat-number">{{ saccos|length }}</p>
+    </div>
+</div>
+
+<div class="feature-section">
+    <h2>How It Works</h2>
+    <div class="features">
+        <div class="feature">
+            <h3>Track Routes</h3>
+            <p>Know exactly which route your matatu is operating on</p>
+        </div>
+        <div class="feature">
+            <h3>Predict Arrival</h3>
+            <p>Get estimated arrival times based on current location</p>
+        </div>
+        <div class="feature">
+            <h3>Plan Better</h3>
+            <p>Choose the best matatu for your destination</p>
+        </div>
+    </div>
+</div>
+
+<div class="cta-section">
+    <h2>Ready to track your ride?</h2>
+    <a href="{% url 'matatu_list' %}" class="btn-primary">View All Matatus</a>
+</div>
+{% endblock %}

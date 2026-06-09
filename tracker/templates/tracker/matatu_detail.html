@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ matatu.name }} - Matatu Tracker{% endblock %}
+
+{% block content %}
+<div class="detail-container">
+    <div class="detail-header">
+        <h1>{{ matatu.name }}</h1>
+        <span class="status-badge-large {{ matatu.status|lower }}">{{ matatu.status }}</span>
+    </div>
+
+    <div class="detail-grid">
+        <div class="detail-section">
+            <h2>Route Information</h2>
+            <div class="info-row">
+                <strong>SACCO:</strong> <span>{{ matatu.sacco }}</span>
+            </div>
+            <div class="info-row">
+                <strong>Route:</strong> <span>{{ matatu.route }}</span>
+            </div>
+            <div class="info-row">
+                <strong>Color:</strong> <span>{{ matatu.color }}</span>
+            </div>
+            <div class="info-row">
+                <strong>Capacity:</strong> <span>{{ matatu.capacity }} passengers</span>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <h2>Current Location</h2>
+            <div class="info-row">
+                <strong>Current Location:</strong> <span>{{ matatu.current_location }}</span>
+            </div>
+            <div class="info-row">
+                <strong>Next Stop:</strong> <span>{{ matatu.next_stop }}</span>
+            </div>
+            <div class="info-row">
+                <strong>Estimated Time to Next Stop:</strong> <span>{{ matatu.estimated_time }}</span>
+            </div>
+        </div>
+
+        <div class="detail-section">
+            <h2>Pricing and Schedule</h2>
+            <div class="info-row">
+                <strong>Fare:</strong> <span>{{ matatu.fare }}</span>
+            </div>
+            <div class="info-row">
+                <strong>Frequency:</strong> <span>{{ matatu.frequency }}</span>
+            </div>
+        </div>
+
+        <div class="detail-section full-width">
+            <h2>Stops Along the Route</h2>
+            <div class="stops-list">
+                {% for stop in matatu.stops %}
+                <div class="stop-item">
+                    {{ stop }}
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <div class="detail-actions">
+        <a href="{% url 'matatu_list' %}" class="btn-back">Back to All Matatus</a>
+    </div>
+</div>
+{% endblock %}
